@@ -1,0 +1,352 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@config "../../tailwind.config.ts";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  /* OreDesk: Card background = #F5F8FC (brief). Drives both shadcn
+     <Card> surfaces and the `bg-card` utility. */
+  --card: #f5f8fc;
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* ============================================================
+   OreDesk animations & utilities (Step 4 of the build brief)
+   ============================================================ */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes goldSweep {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.animate-fadeInUp {
+  animation: fadeInUp 0.6s ease-out both;
+}
+
+.animate-goldSweep {
+  animation: goldSweep 0.8s ease-out both;
+}
+
+@layer components {
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-gold;
+  }
+}
+
+/* ============================================================
+   OreDesk design system — display type, depth, motion
+   ============================================================ */
+.font-display {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* Cinematic navy gradient mesh for dark hero/CTA sections */
+.mesh-navy {
+  background-color: #0e1d35;
+  background-image:
+    radial-gradient(55% 55% at 12% 8%, rgba(196, 154, 26, 0.16) 0%, transparent 60%),
+    radial-gradient(45% 45% at 92% 18%, rgba(45, 80, 140, 0.55) 0%, transparent 62%),
+    radial-gradient(75% 75% at 72% 108%, rgba(26, 46, 74, 0.95) 0%, transparent 72%);
+}
+
+/* Fine film grain — apply .grain to a relatively positioned container */
+.grain {
+  position: relative;
+}
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Glass surface for dark backgrounds */
+.glass {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+}
+
+/* Marquee for the commodity ticker */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 38s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-fadeInUp,
+  .animate-goldSweep {
+    animation: none !important;
+  }
+}
+
+/* ============================================================
+   OBSIDIAN & ORE — dark cinematic mining identity
+   ============================================================ */
+:root {
+  --obsidian: #0b0b0d;
+  --obsidian-2: #121215;
+  --obsidian-3: #1a1a1f;
+  --ore-gold: #c49a1a;
+  --ore-gold-bright: #e9c45a;
+  --ember: #e8742c;
+}
+
+/* Heavy condensed display for cinematic headlines */
+.font-mega {
+  font-family: var(--font-mega), ui-sans-serif, system-ui, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+  line-height: 0.92;
+}
+
+.bg-obsidian { background-color: var(--obsidian); }
+.bg-obsidian-2 { background-color: var(--obsidian-2); }
+
+/* Molten ore gradient — used on the word that should glow */
+.ore-text {
+  background: linear-gradient(100deg, var(--ore-gold-bright) 0%, var(--ore-gold) 45%, var(--ember) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.ore-fill {
+  background: linear-gradient(135deg, var(--ore-gold-bright), var(--ore-gold) 55%, var(--ember));
+}
+
+/* Topographic / geological contour texture (pure CSS, subtle) */
+.topo {
+  background-image:
+    repeating-radial-gradient(circle at 18% 12%, rgba(196, 154, 26, 0.05) 0 1px, transparent 1px 30px),
+    repeating-radial-gradient(circle at 84% 78%, rgba(232, 116, 44, 0.045) 0 1px, transparent 1px 34px);
+}
+
+/* Cinematic obsidian backdrop with ore glow + contour */
+.obsidian-scene {
+  background-color: var(--obsidian);
+  background-image:
+    radial-gradient(60% 50% at 12% 0%, rgba(196, 154, 26, 0.14) 0%, transparent 60%),
+    radial-gradient(50% 50% at 100% 8%, rgba(232, 116, 44, 0.12) 0%, transparent 55%),
+    repeating-radial-gradient(circle at 20% 10%, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 32px);
+}
+
+/* Dark glass surface (nav, cards on obsidian) */
+.glass-dark {
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(12px);
+}
+
+/* Ore-glow hover for cards */
+.ore-glow {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s, border-color 0.35s;
+}
+.ore-glow:hover {
+  transform: translateY(-4px);
+  border-color: rgba(196, 154, 26, 0.55);
+  box-shadow: 0 18px 50px -12px rgba(196, 154, 26, 0.35), 0 0 0 1px rgba(196, 154, 26, 0.15);
+}
+
+/* ============================================================
+   Living backgrounds — animated ambient ore glow + warmer depth
+   (so dark scenes feel lit and alive, not flat black)
+   ============================================================ */
+@keyframes oreDrift {
+  0%   { background-position: 0% 0%, 100% 0%, 0% 100%, 0 0; }
+  50%  { background-position: 10% 8%, 88% 14%, 6% 92%, 0 0; }
+  100% { background-position: 0% 0%, 100% 0%, 0% 100%, 0 0; }
+}
+
+/* Richer, warmer, slowly-drifting cinematic backdrop (overrides the static one) */
+.obsidian-scene {
+  background-color: #1a140c;
+  background-image:
+    radial-gradient(60% 55% at 8% -8%, rgba(232, 116, 44, 0.42) 0%, transparent 58%),
+    radial-gradient(55% 55% at 100% 6%, rgba(233, 196, 90, 0.36) 0%, transparent 58%),
+    radial-gradient(80% 70% at 78% 118%, rgba(150, 90, 40, 0.45) 0%, transparent 70%),
+    repeating-radial-gradient(circle at 22% 12%, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 28px);
+  background-size: 180% 180%, 170% 170%, 190% 190%, auto;
+  animation: oreDrift 16s ease-in-out infinite;
+}
+
+/* Ambient ember pulse for hero glow accents */
+@keyframes emberPulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 0.9; }
+}
+.ember-pulse { animation: emberPulse 6s ease-in-out infinite; }
+
+/* Slow zoom for background video / imagery (Ken Burns) */
+@keyframes slowZoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.12); }
+}
+.slow-zoom { animation: slowZoom 26s ease-in-out infinite alternate; }
+
+@media (prefers-reduced-motion: reduce) {
+  .obsidian-scene { animation: none; }
+  .ember-pulse, .slow-zoom { animation: none; }
+}
+
+/* ============================================================
+   IRONSTONE & SAND — admin / dashboard re-skin (SA-earth, no gold)
+   Semantic tokens so "real" vs "demo" carry meaning by colour + label.
+   ============================================================ */
+:root {
+  --clay: #1E1B19;        /* charcoal-brown base   */
+  --clay-2: #26221F;
+  --sand: #ECE4D8;        /* warm surface          */
+  --ironstone: #A23B2E;   /* accent / REAL signal  */
+  --khaki: #7C7A5A;       /* support / DEMO signal */
+}
+
+/* Status pills: real activity vs pre-launch sample data */
+.badge-real {
+  background: var(--ironstone);
+  color: #fff;
+}
+.badge-demo {
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--khaki) 60%, transparent);
+  color: color-mix(in srgb, var(--khaki) 85%, #fff);
+}
