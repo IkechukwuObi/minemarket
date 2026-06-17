@@ -4,7 +4,7 @@ import { getMines } from "@/lib/data"
 import { allSupplierPaths } from "@/lib/seo/landing"
 
 function base() {
-  return (process.env.NEXT_PUBLIC_APP_URL || "https://mine-market-two.vercel.app").trim().replace(/\/$/, "")
+  return (process.env.NEXT_PUBLIC_APP_URL || "https://oredesk-two.vercel.app").trim().replace(/\/$/, "")
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

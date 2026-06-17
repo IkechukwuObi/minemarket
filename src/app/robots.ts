@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next"
 
 function base() {
-  return (process.env.NEXT_PUBLIC_APP_URL || "https://mine-market-two.vercel.app").trim().replace(/\/$/, "")
+  return (process.env.NEXT_PUBLIC_APP_URL || "https://oredesk-two.vercel.app").trim().replace(/\/$/, "")
 }
 
 export default function robots(): MetadataRoute.Robots {
