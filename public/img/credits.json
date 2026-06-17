@@ -1,0 +1,82 @@
+﻿[
+    {
+        "key":  "gold",
+        "file":  "minerals/gold.jpg",
+        "source":  "File:Gold-gold venezuela meieran1.jpg",
+        "artist":  "Robert M. Lavinsky",
+        "license":  "CC BY-SA 3.0",
+        "url":  "https://commons.wikimedia.org/wiki/File:Gold-gold_venezuela_meieran1.jpg"
+    },
+    {
+        "key":  "platinum",
+        "file":  "minerals/platinum.jpg",
+        "source":  "File:Platinum-nugget.jpg",
+        "artist":  "Alchemist-hp (talk) (www.pse-mendelejew.de)",
+        "license":  "FAL",
+        "url":  "https://commons.wikimedia.org/wiki/File:Platinum-nugget.jpg"
+    },
+    {
+        "key":  "chrome",
+        "file":  "minerals/chrome.jpg",
+        "source":  "File:Chromite with serpentine (GeoDIL number - 1394).jpg",
+        "artist":  "Darla Sondrol",
+        "license":  "CC0",
+        "url":  "https://commons.wikimedia.org/wiki/File:Chromite_with_serpentine_(GeoDIL_number_-_1394).jpg"
+    },
+    {
+        "key":  "manganese",
+        "file":  "minerals/manganese.jpg",
+        "source":  "File:Rhodochrosite (manganese carbonate) at Melbourne Museum 2.jpg",
+        "artist":  "Ethmostigmus",
+        "license":  "CC BY-SA 4.0",
+        "url":  "https://commons.wikimedia.org/wiki/File:Rhodochrosite_(manganese_carbonate)_at_Melbourne_Museum_2.jpg"
+    },
+    {
+        "key":  "ironore",
+        "file":  "minerals/ironore.jpg",
+        "source":  "File:Goethite filling the fissures in iron ore (GeoDIL number - 153).jpg",
+        "artist":  "Darla Sondrol",
+        "license":  "CC0",
+        "url":  "https://commons.wikimedia.org/wiki/File:Goethite_filling_the_fissures_in_iron_ore_(GeoDIL_number_-_153).jpg"
+    },
+    {
+        "key":  "diamonds",
+        "file":  "minerals/diamonds.jpg",
+        "source":  "File:Diamonds, State Line Kimberlite Field, Colorado-Wyoming.jpg",
+        "artist":  "James St. John",
+        "license":  "CC BY 2.0",
+        "url":  "https://commons.wikimedia.org/wiki/File:Diamonds,_State_Line_Kimberlite_Field,_Colorado-Wyoming.jpg"
+    },
+    {
+        "key":  "copper",
+        "file":  "minerals/copper.jpg",
+        "source":  "File:Native Copper Macro Digon3.jpg",
+        "artist":  "“Jonathan Zander (Digon3)\"",
+        "license":  "CC BY-SA 3.0",
+        "url":  "https://commons.wikimedia.org/wiki/File:Native_Copper_Macro_Digon3.jpg"
+    },
+    {
+        "key":  "hero",
+        "file":  "scenes/hero.jpg",
+        "source":  "File:TWIN-BUTTES MINE. AERIAL OF OPEN PIT MINE, 1,000 FEET DEEP. (FROM THE DOCUMERICA-1 EXHIBITION. FOR OTHER IMAGES IN... - NARA - 553049.jpg",
+        "artist":  "Cornelius M. Keyes",
+        "license":  "Public domain",
+        "url":  "https://commons.wikimedia.org/wiki/File:TWIN-BUTTES_MINE._AERIAL_OF_OPEN_PIT_MINE,_1,000_FEET_DEEP._(FROM_THE_DOCUMERICA-1_EXHIBITION._FOR_OTHER_IMAGES_IN..._-_NARA_-_553049.jpg"
+    },
+    {
+        "key":  "haul",
+        "file":  "scenes/haul.jpg",
+        "source":  "File:Belaz haul truck and a Hitachi mining excavator.jpg",
+        "artist":  "Sandrerro;\n\nOriginal uploader was Sandrerro at ru.wikipedia",
+        "license":  "CC BY-SA 3.0",
+        "url":  "https://commons.wikimedia.org/wiki/File:Belaz_haul_truck_and_a_Hitachi_mining_excavator.jpg"
+    },
+    {
+        "key":  "headframe",
+        "file":  "scenes/headframe.jpg",
+        "source":  "File:Madsen Mine headframe.jpg",
+        "artist":  "kelapstick",
+        "license":  "CC BY-SA 3.0",
+        "url":  "https://commons.wikimedia.org/wiki/File:Madsen_Mine_headframe.jpg"
+    }
+]

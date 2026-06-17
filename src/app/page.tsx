@@ -1,12 +1,12 @@
 import Link from "next/link"
-import { Search, ShieldCheck, Send, ArrowRight, ArrowUpRight } from "lucide-react"
+import { Search, ShieldCheck, Send, ArrowRight } from "lucide-react"
 
 import { MineCard } from "@/components/mines/MineCard"
 import { WaitlistForm } from "@/components/marketing/WaitlistForm"
 import { Hero } from "@/components/marketing/Hero"
 import { Reveal } from "@/components/marketing/Reveal"
-import { mineralConfig } from "@/lib/minerals"
-import { COMMODITIES } from "@/lib/seo/landing"
+import { CommodityShowcase } from "@/components/marketing/CommodityShowcase"
+import { SCENE_PHOTOS } from "@/lib/mine-scenes"
 import { PLATFORM_STATS } from "@/lib/sample-data"
 import { getMines } from "@/lib/data"
 
@@ -25,68 +25,52 @@ export default async function Home() {
       <Hero />
 
       {/* Positioning stat band */}
-      <section className="border-y border-white/10 bg-obsidian-2 topo">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 py-10 sm:grid-cols-4">
+      <section className="border-b border-white/10 bg-obsidian-2 topo">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-8 px-6 py-16 sm:grid-cols-4 sm:px-8">
           {PLATFORM_STATS.map((s, i) => (
             <Reveal key={s.label} delay={i * 0.06}>
               <div>
-                <div className="font-mega text-3xl text-gold sm:text-4xl">{s.value}</div>
-                <div className="mt-1 text-sm text-white/55">{s.label}</div>
+                <div className="font-mega text-4xl text-gold sm:text-5xl">{s.value}</div>
+                <div className="mt-2 text-sm text-white/55">{s.label}</div>
               </div>
             </Reveal>
           ))}
         </div>
       </section>
 
-      {/* Explore by commodity */}
-      <section className="obsidian-scene">
-        <div className="mx-auto w-full max-w-7xl px-4 py-20">
-          <Reveal>
-            <div className="flex items-end justify-between gap-4">
-              <div>
-                <h2 className="font-mega text-4xl text-white sm:text-5xl">Explore by commodity</h2>
-                <p className="mt-3 text-white/55">South Africa leads the world in these minerals. Find verified suppliers in each.</p>
-              </div>
-              <Link href="/suppliers" className="hidden shrink-0 items-center gap-1 text-sm font-medium text-gold hover:underline sm:inline-flex">
-                All suppliers <ArrowRight className="size-4" />
-              </Link>
-            </div>
-          </Reveal>
+      {/* Explore by commodity — real specimen photography */}
+      <CommodityShowcase />
 
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {COMMODITIES.map((c, i) => {
-              const cfg = mineralConfig(c.mineralKey)
-              return (
-                <Reveal key={c.slug} delay={(i % 4) * 0.06}>
-                  <Link
-                    href={`/suppliers/${c.slug}`}
-                    className="ore-glow group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-obsidian-2 p-5"
-                  >
-                    <span className={`absolute inset-x-0 top-0 h-1 ${cfg.dot}`} />
-                    <div className="flex items-center gap-2">
-                      <span className={`size-2.5 rounded-[3px] ${cfg.dot}`} />
-                      <h3 className="font-display text-lg font-semibold text-white">{c.label}</h3>
-                    </div>
-                    <p className="mt-2 line-clamp-3 text-sm text-white/50">{c.blurb}</p>
-                    <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-white/60 transition-colors group-hover:text-gold">
-                      View suppliers <ArrowUpRight className="size-4" />
-                    </span>
-                  </Link>
-                </Reveal>
-              )
-            })}
-          </div>
+      {/* Cinematic trust band — front loader working an ore face into a haul truck */}
+      <section className="relative isolate overflow-hidden">
+        <div
+          aria-hidden
+          className="absolute inset-0 -z-10 bg-cover bg-center bg-fixed"
+          style={{ backgroundImage: `url(${SCENE_PHOTOS.loader})` }}
+        />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-obsidian via-obsidian/75 to-obsidian/40" />
+        <div className="mx-auto max-w-7xl px-6 py-32 sm:px-8 sm:py-44">
+          <Reveal>
+            <p className="text-xs font-semibold uppercase tracking-[0.4em] text-gold">Built for the trade</p>
+            <h2 className="font-mega mt-5 max-w-[15ch] text-5xl leading-[0.9] text-white sm:text-7xl">
+              Mineral supply you can <span className="ore-text">actually trust</span>
+            </h2>
+            <p className="mt-7 max-w-2xl text-lg leading-relaxed text-white/80">
+              Every operator is verified before it lists — mining right, compliance and production checked.
+              No brokers, no markup, no time-wasters. Just screened supply, straight from the source.
+            </p>
+          </Reveal>
         </div>
       </section>
 
       {/* How it works — light band for contrast */}
       <section className="border-y border-black/10 bg-sand text-charcoal">
-        <div className="mx-auto max-w-7xl px-4 py-20">
+        <div className="mx-auto max-w-7xl px-6 py-28 sm:px-8">
           <Reveal>
-            <h2 className="text-center font-mega text-4xl text-navy sm:text-5xl">How OreDesk works</h2>
-            <p className="mx-auto mt-3 max-w-xl text-center text-charcoal/65">A transparent process connecting mineral buyers with verified operators.</p>
+            <h2 className="text-center font-mega text-5xl text-navy sm:text-6xl">How OreDesk works</h2>
+            <p className="mx-auto mt-4 max-w-xl text-center text-lg text-charcoal/65">A transparent process connecting mineral buyers with verified operators.</p>
           </Reveal>
-          <div className="mt-12 grid gap-6 sm:grid-cols-3">
+          <div className="mt-14 grid gap-6 sm:grid-cols-3">
             {STEPS.map((s, i) => (
               <Reveal key={s.title} delay={i * 0.1}>
                 <div className="card-hover h-full rounded-2xl border border-black/10 bg-white p-7 shadow-sm">
@@ -105,20 +89,21 @@ export default async function Home() {
       </section>
 
       {/* Sample listings */}
-      <section className="obsidian-scene">
-        <div className="mx-auto w-full max-w-7xl px-4 py-20">
+      <section className="bg-obsidian">
+        <div className="mx-auto w-full max-w-7xl px-6 py-28 sm:px-8">
           <Reveal>
-            <div className="flex items-end justify-between gap-4">
+            <div className="flex flex-wrap items-end justify-between gap-6">
               <div>
-                <h2 className="font-mega text-4xl text-white sm:text-5xl">Sample listings</h2>
-                <p className="mt-3 text-white/55">Illustrative listings while we onboard our founding mines.</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.4em] text-gold">On the floor</p>
+                <h2 className="font-mega mt-3 text-5xl text-white sm:text-6xl">Sample listings</h2>
+                <p className="mt-4 max-w-xl text-lg text-white/60">Illustrative listings while we onboard our founding mines.</p>
               </div>
-              <Link href="/mines" className="hidden shrink-0 items-center gap-1 text-sm font-medium text-gold hover:underline sm:inline-flex">
-                Browse all <ArrowRight className="size-4" />
+              <Link href="/mines" className="group hidden shrink-0 items-center gap-2 text-sm font-semibold text-gold sm:inline-flex">
+                Browse all <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
               </Link>
             </div>
           </Reveal>
-          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {featured.map((m, i) => (
               <Reveal key={m.id} delay={i * 0.08}>
                 <MineCard mine={m} />
@@ -129,9 +114,9 @@ export default async function Home() {
       </section>
 
       {/* Founding members */}
-      <section className="border-t border-white/10 bg-obsidian px-4 py-20">
+      <section className="border-t border-white/10 bg-obsidian px-6 py-28 sm:px-8">
         <div className="obsidian-scene grain relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-white/10">
-          <div className="relative grid gap-10 px-6 py-14 sm:px-12 lg:grid-cols-[1.1fr_1fr]">
+          <div className="relative grid gap-10 px-6 py-16 sm:px-12 lg:grid-cols-[1.1fr_1fr]">
             <Reveal>
               <p className="text-xs font-semibold uppercase tracking-[0.25em] text-gold">Founding Members</p>
               <h2 className="font-mega mt-3 text-4xl leading-tight text-white sm:text-5xl">Get in early. Shape SA&apos;s verified mining marketplace.</h2>

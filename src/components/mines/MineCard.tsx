@@ -4,19 +4,7 @@ import { Star, MapPin, Globe, ShieldCheck, FlaskConical, ArrowUpRight } from "lu
 import type { Mine } from "@/lib/types"
 import { mineTypeLabel, mineralConfig } from "@/lib/minerals"
 import { calculateIntlReadiness, cn, isDemoMine } from "@/lib/utils"
-
-// Real mining stills (frames from the hosted mining footage) used as the card
-// image when a listing has no photo of its own. Keyed by mineralConfig key.
-const COMMODITY_IMG: Record<string, string> = {
-  gold: "/mine/a-2.png",
-  chrome: "/mine/a-9.png",
-  manganese: "/mine/a-16.png",
-  coal: "/mine/b-3.png",
-  ironore: "/mine/b-11.png",
-  platinum: "/mine/a-9.png",
-  copper: "/mine/a-16.png",
-  diamonds: "/mine/b-3.png",
-}
+import { minePhotoById, minePhotoByCommodity } from "@/lib/mine-photos"
 
 function formatTonnes(t: number | null | undefined) {
   if (!t) return "—"
@@ -30,30 +18,30 @@ export function MineCard({ mine }: { mine: Mine }) {
   const cfg = mineralConfig(mine.mineral_types[0])
   const demo = isDemoMine(mine)
   const verified = mine.verification_tier !== "registered"
-  const headerImg = (mine.mine_photos && mine.mine_photos[0]) || COMMODITY_IMG[cfg.key] || "/mine/a-9.png"
+  const headerImg =
+    (mine.mine_photos && mine.mine_photos[0]) || minePhotoById(mine.id) || minePhotoByCommodity(cfg.key)
 
   return (
     <Link
       href={`/mines/${mine.id}`}
       className="ore-glow group block overflow-hidden rounded-2xl border border-white/10 bg-obsidian-2 text-white"
     >
-      {/* Mine image header (real listing photo, else a commodity mining still) */}
-      <div className="relative h-36 overflow-hidden">
+      {/* Mine image header: real, dedicated mineral specimen photo */}
+      <div className="relative h-44 overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={headerImg}
-          alt=""
-          aria-hidden
-          className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-110"
+          alt={`${cfg.label} — ${mine.name}`}
+          className="absolute inset-0 size-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-obsidian-2 via-obsidian-2/35 to-black/10" />
-        <span className={cn("absolute inset-x-0 top-0 h-1", cfg.dot)} />
-        <span className="font-mega absolute bottom-2 left-4 text-3xl text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]">
+        <div className="absolute inset-0 bg-gradient-to-t from-obsidian-2 via-obsidian-2/30 to-transparent" />
+        <span className={cn("absolute inset-x-0 top-0 z-10 h-1", cfg.dot)} />
+        <span className="font-mega absolute bottom-2 left-4 z-10 text-3xl text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
           {cfg.label}
         </span>
 
         {/* badges */}
-        <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
+        <div className="absolute left-3 top-3 z-10 flex flex-wrap gap-1.5">
           {demo && (
             <span className="inline-flex items-center gap-1 rounded-full bg-amber-400/90 px-2 py-0.5 text-[11px] font-semibold text-amber-950">
               <FlaskConical className="size-3" /> Sample
@@ -66,7 +54,7 @@ export function MineCard({ mine }: { mine: Mine }) {
           )}
         </div>
         {mine.has_international_export && (
-          <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-black/55 px-2 py-0.5 text-[11px] font-medium text-white/90 backdrop-blur">
+          <span className="absolute right-3 top-3 z-10 inline-flex items-center gap-1 rounded-full bg-black/55 px-2 py-0.5 text-[11px] font-medium text-white/90 backdrop-blur">
             <Globe className="size-3" /> Exports
           </span>
         )}
