@@ -4,7 +4,8 @@ import { Star, MapPin, Globe, ShieldCheck, FlaskConical, ArrowUpRight } from "lu
 import type { Mine } from "@/lib/types"
 import { mineTypeLabel, mineralConfig } from "@/lib/minerals"
 import { calculateIntlReadiness, cn, isDemoMine } from "@/lib/utils"
-import { minePhotoById, minePhotoByCommodity } from "@/lib/mine-photos"
+import { minePhotoByName, minePhotoById, minePhotoByCommodity } from "@/lib/mine-photos"
+import { MineCardPanImage } from "@/components/mines/MineCardPanImage"
 
 function formatTonnes(t: number | null | undefined) {
   if (!t) return "—"
@@ -19,22 +20,20 @@ export function MineCard({ mine }: { mine: Mine }) {
   const demo = isDemoMine(mine)
   const verified = mine.verification_tier !== "registered"
   const headerImg =
-    (mine.mine_photos && mine.mine_photos[0]) || minePhotoById(mine.id) || minePhotoByCommodity(cfg.key)
+    (mine.mine_photos && mine.mine_photos[0]) ||
+    minePhotoByName(mine.name) ||
+    minePhotoById(mine.id) ||
+    minePhotoByCommodity(cfg.key)
 
   return (
     <Link
       href={`/mines/${mine.id}`}
       className="ore-glow group block overflow-hidden rounded-2xl border border-white/10 bg-obsidian-2 text-white"
     >
-      {/* Mine image header: real, dedicated mineral specimen photo */}
+      {/* Mine image header: real, dedicated mineral specimen photo — drag to pan */}
       <div className="relative h-44 overflow-hidden">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={headerImg}
-          alt={`${cfg.label} — ${mine.name}`}
-          className="absolute inset-0 size-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-obsidian-2 via-obsidian-2/30 to-transparent" />
+        <MineCardPanImage src={headerImg} alt={`${cfg.label} — ${mine.name}`} className="absolute inset-0 size-full" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian-2 via-obsidian-2/30 to-transparent" />
         <span className={cn("absolute inset-x-0 top-0 z-10 h-1", cfg.dot)} />
         <span className="font-mega absolute bottom-2 left-4 z-10 text-3xl text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
           {cfg.label}

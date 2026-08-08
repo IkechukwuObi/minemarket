@@ -70,6 +70,97 @@
         "url":  "https://commons.wikimedia.org/wiki/File:North_Antelope_Rochelle_Coal_Mine,_Wyoming_(5915).jpg"
     },
     {
+        "file":  "mines/riverbend-diamonds.jpg",
+        "source":  "File:Jwaneng Open Mine.jpg",
+        "artist":  "Cretep",
+        "license":  "Public domain",
+        "url":  "https://commons.wikimedia.org/wiki/File:Jwaneng_Open_Mine.jpg"
+    },
+    {
+        "file":  "mines/cradle-manganese.jpg",
+        "source":  "File:Minas de Riotinto 34 minas manganeso by-dpc.jpg",
+        "artist":  "David Perez (DPC)",
+        "license":  "CC BY 4.0",
+        "url":  "https://commons.wikimedia.org/wiki/File:Minas_de_Riotinto_34_minas_manganeso_by-dpc.jpg"
+    },
+    {
+        "file":  "mines/sentinel-iron-ore.jpg",
+        "source":  "File:Mount Whaleback mine, 2016 (01).JPG",
+        "artist":  "Bahnfrend",
+        "license":  "CC BY-SA 4.0",
+        "url":  "https://commons.wikimedia.org/wiki/File:Mount_Whaleback_mine,_2016_(01).JPG"
+    },
+    {
+        "file":  "mines/bushveld-platinum.jpg",
+        "source":  "File:Lonmin-platinummyn, a, Marikana, Noordwes.jpg",
+        "artist":  "JMK",
+        "license":  "CC BY-SA 3.0",
+        "url":  "https://commons.wikimedia.org/wiki/File:Lonmin-platinummyn,_a,_Marikana,_Noordwes.jpg"
+    },
+    {
+        "file":  "mines/phoenix-diamonds.jpg",
+        "source":  "File:Big Hole, Kimberley, Northern Cape, South Africa (20512571296).jpg",
+        "artist":  "South African Tourism",
+        "license":  "CC BY 2.0",
+        "url":  "https://commons.wikimedia.org/wiki/File:Big_Hole,_Kimberley,_Northern_Cape,_South_Africa_(20512571296).jpg"
+    },
+    {
+        "file":  "mines/meridian-copper.jpg",
+        "source":  "File:Chuquicamata Mine Panorama.jpg",
+        "artist":  "Berg2",
+        "license":  "CC BY-SA 4.0",
+        "url":  "https://commons.wikimedia.org/wiki/File:Chuquicamata_Mine_Panorama.jpg"
+    },
+    {
+        "file":  "mines/aurora-iron-ore.jpg",
+        "source":  "File:Kiirunavaara dagbrott.jpg",
+        "artist":  "Not listed on file page",
+        "license":  "Public domain",
+        "url":  "https://commons.wikimedia.org/wiki/File:Kiirunavaara_dagbrott.jpg"
+    },
+    {
+        "file":  "mines/kalahari-star-platinum.jpg",
+        "source":  "File:Platinum Mining.jpg",
+        "artist":  "Ryanj93",
+        "license":  "CC BY-SA 4.0",
+        "url":  "https://commons.wikimedia.org/wiki/File:Platinum_Mining.jpg"
+    },
+    {
+        "file":  "mines/goldenvale-copper.jpg",
+        "source":  "File:Bingham Canyon Mine, 2018.jpg",
+        "artist":  "Eric Prado",
+        "license":  "CC BY-SA 4.0",
+        "url":  "https://commons.wikimedia.org/wiki/File:Bingham_Canyon_Mine,_2018.jpg"
+    },
+    {
+        "file":  "mines/summit-iron-ore.jpg",
+        "source":  "File:Hull–Rust–Mahoning Open Pit Iron Mine.jpg",
+        "artist":  "McGhiever",
+        "license":  "CC BY-SA 3.0",
+        "url":  "https://commons.wikimedia.org/wiki/File:Hull%E2%80%93Rust%E2%80%93Mahoning_Open_Pit_Iron_Mine.jpg"
+    },
+    {
+        "file":  "mines/vergelegen-gold.jpg",
+        "source":  "File:Nr 5 of Hlanganani-skag, Driefontein-goudmyn, Wesrand-dm, a.jpg",
+        "artist":  "JMK",
+        "license":  "CC BY-SA 4.0",
+        "url":  "https://commons.wikimedia.org/wiki/File:Nr_5_of_Hlanganani-skag,_Driefontein-goudmyn,_Wesrand-dm,_a.jpg"
+    },
+    {
+        "file":  "mines/karoo-platinum.jpg",
+        "source":  "File:Potgieterus Platinum Operations construction of tailings wall.jpg",
+        "artist":  "Bruce Paulmac",
+        "license":  "CC BY-SA 3.0",
+        "url":  "https://commons.wikimedia.org/wiki/File:Potgieterus_Platinum_Operations_construction_of_tailings_wall.jpg"
+    },
+    {
+        "file":  "mines/kalahari-demo-manganese.jpg",
+        "source":  "File:Артемьевский марганцевый рудник - panoramio.jpg",
+        "artist":  "Pesotsky",
+        "license":  "CC BY 3.0",
+        "url":  "https://commons.wikimedia.org/wiki/File:%D0%90%D1%80%D1%82%D0%B5%D0%BC%D1%8C%D0%B5%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D0%BC%D0%B0%D1%80%D0%B3%D0%B0%D0%BD%D1%86%D0%B5%D0%B2%D1%8B%D0%B9_%D1%80%D1%83%D0%B4%D0%BD%D0%B8%D0%BA_-_panoramio.jpg"
+    },
+    {
         "file":  "scenes/loader.jpg",
         "source":  "File:Évacuation neige abondante à La Rosière (février 2026).JPG",
         "artist":  "Florian Pépellin",
